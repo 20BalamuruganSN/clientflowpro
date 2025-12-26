@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Flow Pro | Software Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: #4361ee;
+            font-size: 28px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4361ee;
+        }
+
+        .logo-text span {
+            color: #3a0ca3;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #4361ee;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #4361ee;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .smart-move {
+            display: inline-block;
+            background-color: #f72585;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(247, 37, 133, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: #4361ee;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #3a0ca3;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            color: #4361ee;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #3a0ca3;
+        }
+
+        /* Ecommerce Section */
+        .ecommerce {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .ecommerce-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .ecommerce-text {
+            flex: 1;
+        }
+
+        .ecommerce-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .ecommerce-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .ecommerce-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #3a0ca3;
+        }
+
+        .ecommerce-text p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-info {
+            flex: 1;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+        }
+
+        .whatsapp-contact {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s;
+            width: fit-content;
+        }
+
+        .whatsapp-contact:hover {
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-icon {
+            font-size: 24px;
+        }
+
+        /* Dialog Modal */
+        .dialog-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dialog-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-dialog {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .dialog-content h3 {
+            color: #3a0ca3;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .dialog-btn {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .dialog-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3a0ca3;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .ecommerce-content,
+            .contact-container {
+                flex-direction: column;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .slogan {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero,
+            .services,
+            .ecommerce,
+            .contact {
+                padding: 70px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-flow-chart"></i>
+                </div>
+                <div class="logo-text">Client <span>Flow Pro</span></div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#ecommerce">Ecommerce</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Streamline Your Business with Digital Solutions</h1>
+            <div class="slogan">Use Software Instead of Paper</div>
+            <div class="smart-move">Smart Move</div>
+            <p style="max-width: 700px; margin: 0 auto 40px; font-size: 1.2rem;">
+                We transform your business processes with custom web and mobile applications that boost efficiency and
+                drive growth.
+            </p>
+            <a href="#contact" class="cta-button">Start Your Digital Transformation</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Development Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p>Custom websites and web applications built with modern technologies to enhance your online
+                        presence and business operations.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile App Development</h3>
+                    <p>iOS and Android applications designed to engage your customers and streamline your business
+                        processes on the go.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Ecommerce Solutions</h3>
+                    <p>Complete online store setup with secure payment integration, inventory management, and customer
+                        analytics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecommerce Section -->
+    <section class="ecommerce" id="ecommerce">
+        <div class="container">
+            <div class="ecommerce-content">
+                <div class="ecommerce-text">
+                    <h2>Boost Your Sales with Our Ecommerce Platform</h2>
+                    <p>We create powerful, user-friendly online stores that convert visitors into customers. Our
+                        ecommerce solutions include:</p>
+                    <ul style="margin-bottom: 30px; padding-left: 20px;">
+                        <li style="margin-bottom: 10px;">Responsive design for all devices</li>
+                        <li style="margin-bottom: 10px;">Secure payment gateway integration</li>
+                        <li style="margin-bottom: 10px;">Inventory and order management systems</li>
+                        <li style="margin-bottom: 10px;">Customer analytics and reporting</li>
+                        <li style="margin-bottom: 10px;">SEO optimization for better visibility</li>
+                    </ul>
+                    <button class="cta-button" id="viewDemoBtn">View Ecommerce Demo</button>
+                </div>
+                <div class="ecommerce-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                        alt="Ecommerce Dashboard">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service">
+                                <option value="web">Web Development</option>
+                                <option value="mobile">Mobile App Development</option>
+                                <option value="ecommerce">Ecommerce Solution</option>
+                                <option value="multiple">Multiple Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Details</label>
+                            <textarea id="message" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Request Free Consultation</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p style="margin-bottom: 20px;">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i>
+                        Mayiladuthurai, Tamil Nadu
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        <i class="fas fa-phone" style="margin-right: 10px;"></i>
+                        +91-93849 02854
+                    </p>
+                    <p style="margin-bottom: 30px;">
+                        <i class="fas fa-envelope" style="margin-right: 10px;"></i>
+                        snbalamurugan20@gmail.com
+                    </p>
+
+                    <a href="https://wa.me/9384902854" class="whatsapp-contact" target="_blank">
+                        <i class="fab fa-whatsapp whatsapp-icon"></i>
+                        Chat with us on WhatsApp
+                    </a>
+
+                    <p style="margin-top: 40px; font-style: italic;">
+                        "Let us help you make the smart move to digital. Replace paper processes with efficient software
+                        solutions."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dialog Modal -->
+    <div class="dialog-modal" id="demoDialog">
+        <div class="dialog-content">
+            <button class="close-dialog" id="closeDialog">&times;</button>
+            <h3>Ecommerce Platform Demo</h3>
+            <p>Experience our powerful ecommerce solution firsthand. See how you can:</p>
+            <ul style="text-align: left; margin: 20px 0;">
+                <li style="margin-bottom: 10px;">Manage products and inventory with ease</li>
+                <li style="margin-bottom: 10px;">Process secure online payments</li>
+                <li style="margin-bottom: 10px;">Analyze customer behavior and sales data</li>
+                <li style="margin-bottom: 10px;">Optimize for mobile shopping</li>
+            </ul>
+            <p>Fill out the form to request a personalized demo tailored to your business needs.</p>
+            <button class="dialog-btn" id="goToContactBtn">Request Demo</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Client Flow Pro</h3>
+                    <p>Transforming businesses with innovative software solutions. Replace paper with efficient digital
+                        workflows.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#services">Services</a>
+                        <a href="#ecommerce">Ecommerce</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <div class="footer-links">
+                        <a href="#services">Web Development</a>
+                        <a href="#services">Mobile App Development</a>
+                        <a href="#ecommerce">Ecommerce Solutions</a>
+                        <a href="#contact">Custom Software</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <div class="footer-links">
+                        <a href="#"><i class="fab fa-facebook" style="margin-right: 8px;"></i> Facebook</a>
+                        <a href="#"><i class="fab fa-twitter" style="margin-right: 8px;"></i> Twitter</a>
+                        <a href="#"><i class="fab fa-linkedin" style="margin-right: 8px;"></i> LinkedIn</a>
+                        <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"
+                                style="margin-right: 8px;"></i> WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Client Flow Pro. All rights reserved. | Use Software Instead of Paper
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        const navItems = document.querySelectorAll('.nav-links a');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Demo dialog
+        const viewDemoBtn = document.getElementById('viewDemoBtn');
+        const demoDialog = document.getElementById('demoDialog');
+        const closeDialog = document.getElementById('closeDialog');
+        const goToContactBtn = document.getElementById('goToContactBtn');
+
+        viewDemoBtn.addEventListener('click', () => {
+            demoDialog.style.display = 'flex';
+        });
+
+        closeDialog.addEventListener('click', () => {
+            demoDialog.style.display = 'none';
+        });
+
+        goToContactBtn.addEventListener('click', () => {
+            demoDialog.style.display = 'none';
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Close dialog when clicking outside
+        demoDialog.addEventListener('click', (e) => {
+            if (e.target === demoDialog) {
+                demoDialog.style.display = 'none';
+            }
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+
+            // In a real application, you would send this data to a server
+            // For now, we'll show an alert and reset the form
+            alert(`Thank you ${name}! We have received your request for ${service} services. We will contact you at ${email} shortly.`);
+
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
